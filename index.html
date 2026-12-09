@@ -33,6 +33,12 @@ h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-we
 .glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(12px)}
 @keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 .up{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+[hidden]{display:none!important}
+html.pg main{min-height:100svh}
+html.pg main>section:not(#home){padding-top:clamp(120px,11vw,150px)}
+html.pg main>section:not(.active){display:none}
+html.pg main>section.active{animation:pg .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 html.js .rv{opacity:0;transform:translateY(48px) scale(.98);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 html.js .rv.l{transform:translateX(-60px)}
 html.js .rv.r{transform:translateX(60px)}
@@ -41,7 +47,7 @@ html.js .rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("pg");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <style>
@@ -73,7 +79,7 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
 .socials a{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:20px;text-decoration:none;transition:.2s}
 .socials a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
 </style>
-<section class="band hero" id="home"><div class="wrap hgrid">
+<section class="band hero active" id="home"><div class="wrap hgrid">
   <div>
     <p class="status up"><i></i>Terbuka untuk magang</p>
     <h1><span class="up gt" style="animation-delay:.1s">Welcome to</span><span class="up" style="animation-delay:.25s">My Portfolio</span></h1>
@@ -276,7 +282,7 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
 </style>
 <section class="band" id="contact"><div class="wrap">
   <h2>Contact <span class="gt">Me</span></h2>
-  <p class="sub">Punya lowongan magang, ide proyek, atau pertanyaan? Hubungi saya lewat email di kiri, atau kirim pesan langsung lewat form di kanan.</p>
+  <p class="sub">Punya lowongan magang, ide proyek, atau pertanyaan? Hubungi saya lewat email, atau kirim pesan langsung lewat form di bawah ini.</p>
   <div class="cgrid">
     <div class="find glass">
       <h3>Temukan saya</h3>
@@ -394,22 +400,37 @@ addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 
 /* ---------- nav active + counters ---------- */
 const links=[...document.querySelectorAll('#nav a')];
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));},{rootMargin:'-45% 0px -50% 0px'});
-['home','about','portfolio','contact'].forEach(id=>io.observe(document.getElementById(id)));
+const pages=['home','about','portfolio','contact'];
 const counted=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;counted.unobserve(e.target);const el=e.target,n=+el.dataset.n;if(calm){el.textContent=n;continue;}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}});
-document.querySelectorAll('[data-n]').forEach(el=>{el.textContent=el.dataset.n;counted.observe(el);});
 
 /* ---------- scroll reveal ---------- */
-const mark=(sel,cls='',step=0)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(cls)el.classList.add(cls);if(step&&!el.style.getPropertyValue('--d'))el.style.setProperty('--d',(i*step)+'s');});
+const mark=(sel,cls='',step=0)=>document.querySelectorAll(sel).forEach((el,i)=>{el.dataset.rv=cls||'-';if(step&&!el.style.getPropertyValue('--d'))el.style.setProperty('--d',(i*step)+'s');});
 mark('section:not(#home) h2');mark('section:not(#home) .sub');mark('.tabs');
 mark('.ph','l');mark('.about p.big','r');mark('.about .agrid>div:last-child>p:not(.big)','r',.1);
 mark('.stats>div','',.1);mark('.tl>div','r',.1);
 mark('#pane-proj .pc');mark('#pane-tech .tk');
 mark('.find','l');mark('.form','r');
-document.querySelectorAll('.sub.rv').forEach(e=>e.style.setProperty('--d','.1s'));
+document.querySelectorAll('section:not(#home) .sub').forEach(e=>e.style.setProperty('--d','.1s'));
 document.addEventListener('transitionend',e=>{const t=e.target;if(t.classList&&t.classList.contains('in')&&e.propertyName==='transform'){t.classList.remove('rv','in','l','r');}});
-const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}},{threshold:.15,rootMargin:'0px 0px -60px 0px'});
-document.querySelectorAll('.rv').forEach(el=>{if(!el.closest('[hidden]'))rio.observe(el);else el.classList.add('in');});
+const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+
+/* ---------- pages ---------- */
+const show=id=>{
+  if(!pages.includes(id))id='home';
+  const sec=document.getElementById(id);
+  document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('active',x===sec));
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  scrollTo({top:0,behavior:'instant'});
+  sec.querySelectorAll('[data-rv]').forEach(el=>{
+    rio.unobserve(el);el.classList.remove('in');el.classList.add('rv');
+    if(el.dataset.rv!=='-')el.classList.add(el.dataset.rv);
+    if(el.closest('[hidden]'))el.classList.add('in');else rio.observe(el);
+  });
+  if(id==='home')sec.querySelectorAll('.up').forEach(el=>{el.classList.remove('up');void el.offsetWidth;el.classList.add('up');});
+  sec.querySelectorAll('[data-n]').forEach(el=>{counted.unobserve(el);el.textContent=calm?el.dataset.n:'0';counted.observe(el);});
+};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
 
 /* ---------- contact ---------- */
 /* Isi WEB3FORMS_KEY dengan access key dari web3forms.com agar pesan langsung terkirim ke email */
