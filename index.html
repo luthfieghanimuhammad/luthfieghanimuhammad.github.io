@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portofolio Luthfie Ghani</title>
+<meta name="claude:search" content="Website portofolio developer bertema luar angkasa dengan latar bintang dan bintang jatuh, menu pil melayang, dan kartu ID bertali yang bisa diayun dengan mouse. Ada bagian tentang saya dengan foto, portofolio bertab berisi proyek dan tech stack dengan detail proyek dalam jendela pop-up, serta form kontak. Mirip personal developer portfolio gaya React dan Three.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="foto-id.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+<style>
+/* VOICE night-sky developer site: playful motion, clean reading
+   IDEA a campus ID card hanging on a lanyard in space, the developer's badge
+   PICTURE swinging ID card with photo in the hero, starfield with shooting stars behind everything
+   COLOUR near-black navy #050816 ground, electric blue #3b82f6 to cyan #67e8f9 gradient, white ink, soft slate text
+   TYPE Plus Jakarta Sans 800 for titles, 400-600 for text
+   LAYOUT pill nav floating top centre; hero text left, card right; phone: text then card */
+:root{color-scheme:dark;--bg:#050816;--panel:rgba(17,25,54,.72);--line:rgba(120,150,255,.18);--ink:#ffffff;--soft:#a5b4cf;--blue:#3b82f6;--cyan:#67e8f9;--grad:linear-gradient(90deg,#3b82f6,#67e8f9)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
+body{margin:0;background:radial-gradient(1200px 700px at 20% 0%,#0b1640,transparent 60%),var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.band{padding-block:clamp(64px,8vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.gt{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 12px;text-align:center}
+.sub{color:var(--soft);text-align:center;max-width:60ch;margin:0 auto 40px}
+.glass{background:var(--panel);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(12px)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.up{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+html.js .rv{opacity:0;transform:translateY(48px) scale(.98);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.l{transform:translateX(-60px)}
+html.js .rv.r{transform:translateX(60px)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<style>
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(10,16,40,.75);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 10px 40px -10px rgba(0,0,0,.7);max-width:calc(100vw - 24px)}
+nav a{color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:10px 18px;border-radius:999px;transition:color .25s,background .25s;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue)}
+@media(max-width:480px){nav a{padding:10px 12px;font-size:14px}}
+</style>
+<nav id="nav"><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav>
+
+<main>
+<style>
+.hero{min-height:min(100svh,900px);display:grid;align-items:center;padding-top:110px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 40px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;font-weight:600;color:var(--soft)}
+.status i{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.18);animation:blink 2s ease-in-out infinite}
+.hero h1{font-size:clamp(46px,7vw,84px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:0 0 14px}
+.hero h1 span{display:block}
+.role{font-size:clamp(18px,2vw,22px);font-weight:600;margin:0 0 18px;min-height:1.6em}
+.role i{display:inline-block;width:3px;height:1.05em;background:var(--cyan);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.intro{color:var(--soft);font-size:17px;max-width:54ch;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;color:#fff;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:transform .2s,box-shadow .2s;font-size:15px;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--grad);border:0;color:#04122e}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px -10px var(--blue)}
+.socials{display:flex;gap:10px;margin-top:26px}
+.socials a{width:46px;height:46px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:20px;text-decoration:none;transition:.2s}
+.socials a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+</style>
+<section class="band hero" id="home"><div class="wrap hgrid">
+  <div>
+    <p class="status up"><i></i>Terbuka untuk magang</p>
+    <h1><span class="up gt" style="animation-delay:.1s">Welcome to</span><span class="up" style="animation-delay:.25s">My Portfolio</span></h1>
+    <p class="role up" style="animation-delay:.4s"><span id="typed"></span><i></i></p>
+    <p class="intro up" style="animation-delay:.5s">Halo, saya Luthfie, mahasiswa S1 Informatika Telkom University. Saya suka membangun aplikasi web dari backend sampai deploy, dan biasanya jadi ketua yang menjaga tim tetap tepat waktu.</p>
+    <div class="cta up" style="animation-delay:.6s">
+      <a class="btn main" href="#portfolio">Lihat Proyek</a>
+      <a class="btn" href="#contact">Hubungi Saya</a>
+    </div>
+    <div class="socials up" style="animation-delay:.7s">
+      <a href="https://github.com/luthfieghanimuhammad" aria-label="GitHub"><i class="devicon-github-original"></i></a>
+      <a href="#contact" aria-label="Email">✉</a>
+    </div>
+  </div>
+
+<style>
+.stage{position:relative;height:clamp(560px,58vw,640px);touch-action:none;user-select:none}
+.clip{position:absolute;top:-130px;left:50%;width:22px;height:14px;margin-left:-11px;border-radius:4px;background:#1c2442;border:1px solid var(--line)}
+#swing{position:absolute;left:50%;top:-120px;width:0;height:0;transform-origin:0 0}
+.strap{position:absolute;left:-14px;top:0;width:28px;background:repeating-linear-gradient(90deg,#1d4ed8 0 4px,#2563eb 4px 8px);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.strap::after{content:"TEL-U · DEV · TEL-U · DEV";position:absolute;inset:0;writing-mode:vertical-rl;font-size:10px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.55);display:grid;place-items:center;overflow:hidden}
+.ring{position:absolute;left:-13px;width:26px;height:26px;border:4px solid #c7cfe3;border-radius:50%}
+.idc{position:absolute;left:-130px;width:260px;padding:18px;border-radius:18px;background:linear-gradient(160deg,#f8fbff,#dbe7ff);color:#0a1430;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.6);cursor:grab;transform-style:preserve-3d}
+.idc:active{cursor:grabbing}
+.idc .hole{width:44px;height:9px;border-radius:9px;background:#0a1430;opacity:.85;margin:0 auto 14px}
+.idc .top{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:#1d4ed8;margin-bottom:10px}
+.idc .pic{position:relative;height:190px;border-radius:12px;overflow:hidden;background:linear-gradient(145deg,#3b82f6,#67e8f9)}
+.idc .pic img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 25%;display:block;pointer-events:none}
+.idc .pic .ini{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:800;color:#fff}
+.idc .dev{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:12px 0 0;line-height:1;background:linear-gradient(90deg,#1d4ed8,#0891b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.idc .nm{font-weight:700;font-size:15px;margin:6px 0 2px}
+.idc .sm{font-size:12px;color:#44506e}
+.idc .bar{display:flex;gap:2px;height:22px;margin-top:12px}
+.idc .bar b{flex:1;background:#0a1430}
+.hint{position:absolute;bottom:0;left:0;right:0;text-align:center;color:var(--soft);font-size:13px;opacity:.8}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.stage{height:620px}.hero{padding-top:100px}#swing{top:-10px}}
+</style>
+  <div class="stage up" id="stage" style="animation-delay:.3s">
+    <div id="swing">
+      <div class="strap" id="strap"></div>
+      <div class="ring" id="ringel"></div>
+      <div class="idc" id="card">
+        <div class="hole"></div>
+        <div class="top"><span>TELKOM UNIVERSITY</span><span>2024</span></div>
+        <div class="pic"><span class="ini">LG</span><img src="foto-id.jpg" alt="Foto Luthfie Ghani Muhammad" onerror="this.remove()"></div>
+        <p class="dev">DEVELOPER</p>
+        <p class="nm">Luthfie Ghani Muhammad</p>
+        <p class="sm" style="margin:0">S1 Informatika · Fakultas Informatika</p>
+        <div class="bar" id="barcode"></div>
+      </div>
+    </div>
+    <p class="hint">Tarik kartunya untuk mengayun</p>
+  </div>
+</div></section>
+
+<style>
+.about{overflow:hidden}
+.agrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px 56px;align-items:center}
+.ph{position:relative;aspect-ratio:4/5;max-width:400px;margin-inline:auto;width:100%}
+.ph .glow{position:absolute;inset:-6%;border-radius:32px;background:conic-gradient(from 0deg,#3b82f6,#67e8f9,#a78bfa,#3b82f6);filter:blur(30px);opacity:.45;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ph .fr{position:absolute;inset:0;z-index:0;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#1e3a8a,#0e7490);border:1px solid var(--line)}
+.ph .fr img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.ph .fr .ini{position:absolute;inset:0;display:grid;place-items:center;font-size:110px;font-weight:800;color:rgba(255,255,255,.9)}
+.ph .tag{position:absolute;z-index:2;left:-12px;bottom:28px;padding:10px 16px;font-weight:700;font-size:14px;border-radius:14px;animation:bob 5s ease-in-out infinite}
+.ph .tag2{left:auto;right:-12px;bottom:auto;top:28px;animation-delay:-2.5s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.about h2,.about .sub{text-align:left;margin-left:0}
+.about p.big{color:var(--ink);font-size:clamp(34px,4.4vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 18px}
+.about p{color:var(--soft);font-size:17px;margin:0 0 14px}
+.about p b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
+.stats div{padding:16px;text-align:center}
+.stats b{display:block;font-size:34px;font-weight:800;line-height:1.1}
+.stats span{color:var(--soft);font-size:13px}
+.tl{display:grid;gap:10px}
+.tl div{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tl b{font-weight:700}
+.tl span{color:var(--soft);font-size:14px;white-space:nowrap}
+@media(max-width:820px){.agrid{grid-template-columns:1fr}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <h2 style="text-align:center">About <span class="gt">Me</span></h2>
+  <p class="sub" style="text-align:center;margin:0 auto 48px">Kenalan dulu sebelum lihat karya.</p>
+  <div class="agrid">
+    <div class="ph">
+      <div class="glow"></div>
+      <div class="fr"><span class="ini">LG</span><img src="foto.jpg" alt="Foto Luthfie Ghani Muhammad" onerror="this.remove()"></div>
+      <span class="tag glass">Telkom University</span>
+      <span class="tag tag2 glass">Lab NETOS</span>
+    </div>
+    <div>
+      <p class="big">Hai, saya <span class="gt">Luthfie Ghani Muhammad</span></p>
+      <p>Saya mahasiswa <b>Informatika semester 5</b> di Telkom University, Bandung, asal Dharmasraya, Sumatera Barat. Fokus saya di <b>pengembangan web</b>: membangun backend dengan Spring Boot dan Flask, lalu men-deploy-nya ke cloud.</p>
+      <p>Di kerja kelompok saya biasanya <b>jadi ketua</b>: membagi tugas, menjaga jadwal, dan memastikan semuanya selesai tepat waktu. Saat ini saya terbuka untuk <b>kesempatan magang</b>.</p>
+      <div class="stats">
+        <div class="glass"><b class="gt" data-n="8">0</b><span>Proyek</span></div>
+        <div class="glass"><b class="gt" data-n="16">0</b><span>Teknologi</span></div>
+        <div class="glass"><b class="gt" data-n="5">0</b><span>Semester</span></div>
+      </div>
+      <div class="tl">
+        <div class="glass"><b>Lab NETOS, Telkom University</b><span>Des 2026</span></div>
+        <div class="glass"><b>S1 Informatika, Telkom University</b><span>2024 – sekarang</span></div>
+        <div class="glass"><b>SMAN 1 Koto Baru, IPA</b><span>2021 – 2024</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 36px;padding:6px;width:fit-content;max-width:100%;border-radius:16px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:12px;border:0;background:transparent;color:var(--soft);font:600 15px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:.25s}
+.tabs button:hover{color:#fff}
+.tabs button.on{background:var(--grad);color:#04122e}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{overflow:hidden;display:flex;flex-direction:column;text-align:left;color:inherit;font:inherit;cursor:pointer;padding:0;transition:transform .3s,border-color .3s,box-shadow .3s}
+.pc:hover{transform:translateY(-8px);border-color:rgba(103,232,249,.5);box-shadow:0 24px 50px -24px var(--blue)}
+.pc .cov{position:relative;height:150px;display:grid;place-items:center;overflow:hidden}
+.pc .cov b{font-size:46px;font-weight:800;color:rgba(255,255,255,.95);letter-spacing:-.04em;transition:transform .4s}
+.pc:hover .cov b{transform:scale(1.12) rotate(-3deg)}
+.pc .cov::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.25),transparent 50%)}
+.pc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc h3{margin:0;font-size:19px;line-height:1.2}
+.pc p{margin:0;color:var(--soft);font-size:14.5px}
+.pc .more{margin-top:auto;padding-top:6px;color:var(--cyan);font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;padding:3px 10px;border-radius:999px;background:rgba(59,130,246,.14);color:#bcd3ff;white-space:nowrap}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px}
+.tk{padding:20px 10px;text-align:center}
+.tk:hover{transform:translateY(-6px) scale(1.04);border-color:rgba(103,232,249,.5)}
+.tk i{font-size:44px;display:block;margin-bottom:10px}
+.tk .mono{width:44px;height:44px;margin:0 auto 10px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--grad);color:#04122e}
+.tk span{font-size:14px;font-weight:600}
+@media(max-width:960px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="portfolio"><div class="wrap">
+  <h2><span class="gt">Portfolio</span> Showcase</h2>
+  <p class="sub">Proyek kuliah dan tim yang pernah saya kerjakan, serta teknologi yang saya pakai. Klik kartu proyek untuk melihat detailnya.</p>
+  <div class="tabs glass" role="tablist">
+    <button class="on" data-t="proj" role="tab" aria-selected="true">&lt;/&gt; Projects</button>
+    <button data-t="tech" role="tab" aria-selected="false">⚙ Tech Stack</button>
+  </div>
+  <div id="pane-proj" class="pgrid"></div>
+  <div id="pane-tech" class="tgrid" hidden></div>
+</div></section>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgba(2,6,20,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.ov.open{opacity:1;pointer-events:auto}
+.modal{width:min(760px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:0;transform:translateY(30px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1);background:#0b1230}
+.ov.open .modal{transform:none}
+.modal .cov{height:170px;display:grid;place-items:center;position:relative}
+.modal .cov b{font-size:64px;font-weight:800;color:#fff}
+.modal .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font-size:22px;cursor:pointer}
+.modal .in{padding:24px clamp(18px,3vw,32px) 30px}
+.modal h3{font-size:clamp(26px,3.4vw,34px);margin:0 0 6px;line-height:1.1}
+.modal .meta{color:var(--cyan);font-weight:600;font-size:14px;margin:0 0 14px}
+.modal p{color:var(--soft);margin:0 0 16px}
+.modal h4{margin:18px 0 8px;font-size:16px}
+.modal ul{margin:0;padding-left:20px;color:var(--soft)}
+.modal li{margin:5px 0}
+.modal a.go{display:inline-flex;margin-top:18px}
+</style>
+<div class="ov" id="ov" aria-hidden="true"><div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="mt" id="modal"></div></div>
+
+<style>
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
+.find,.form{padding:clamp(20px,3vw,32px)}
+.find h3,.form h3{margin:0 0 6px;font-size:22px}
+.find p{color:var(--soft);margin:0 0 20px}
+.lk{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);margin-bottom:10px;transition:.25s}
+.lk:hover{border-color:var(--cyan);transform:translateX(6px)}
+.lk i,.lk .em{width:42px;height:42px;flex:none;border-radius:10px;display:grid;place-items:center;background:var(--grad);color:#04122e;font-size:22px;font-style:normal}
+.lk b{display:block;font-size:15px}
+.lk span{display:block;color:var(--soft);font-size:13px;overflow-wrap:anywhere}
+.form label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+.form input,.form textarea{width:100%;font:16px "Plus Jakarta Sans",sans-serif;color:#fff;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:border-color .2s}
+.form input:focus,.form textarea:focus{outline:none;border-color:var(--cyan)}
+.form textarea{min-height:130px;resize:vertical}
+.form .btn{width:100%;justify-content:center;margin-top:18px}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0;text-align:center}
+@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <h2>Contact <span class="gt">Me</span></h2>
+  <p class="sub">Ada lowongan magang, ide proyek, atau sekadar mau ngobrol? Kirim pesan saja.</p>
+  <div class="cgrid">
+    <div class="find glass">
+      <h3>Temukan saya</h3>
+      <p>Saya biasanya membalas dalam satu hari.</p>
+      <a class="lk" href="mailto:luthfieghanimuhammad@student.telkomuniversity.ac.id"><span class="em">✉</span><div><b>Email</b><span>luthfieghanimuhammad@student.telkomuniversity.ac.id</span></div></a>
+      <a class="lk" href="https://github.com/luthfieghanimuhammad"><i class="devicon-github-original"></i><div><b>GitHub</b><span>github.com/luthfieghanimuhammad</span></div></a>
+      <button class="btn" type="button" id="copy" style="width:100%;justify-content:center">Salin alamat email</button>
+    </div>
+    <form class="form glass" id="cform">
+      <h3>Kirim pesan</h3>
+      <label for="fn">Nama</label><input id="fn" required autocomplete="name" placeholder="Nama kamu">
+      <label for="fe">Email</label><input id="fe" type="email" required autocomplete="email" placeholder="nama@email.com">
+      <label for="fm">Pesan</label><textarea id="fm" required placeholder="Tulis pesanmu di sini"></textarea>
+      <button class="btn main" type="submit">Kirim lewat email ➤</button>
+      <p class="note" id="fnote">Tombol ini membuka aplikasi email dengan pesanmu yang sudah terisi.</p>
+    </form>
+  </div>
+</div></section>
+</main>
+
+<style>
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
+</style>
+<footer>© 2026 Luthfie Ghani Muhammad · Dibuat dengan HTML, CSS, dan JavaScript</footer>
+
+<script>
+{
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- starfield + shooting stars ---------- */
+const cv=document.getElementById('sky'),cx=cv.getContext('2d');
+let W=0,H=0,stars=[],shots=[];
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  stars=Array.from({length:Math.round(W*H/5000)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:Math.random()*.02+.005}));};
+size();addEventListener('resize',size);
+const sky=()=>{
+  cx.clearRect(0,0,W,H);
+  for(const s of stars){s.p+=s.s;cx.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.28);cx.fill();}
+  if(Math.random()<.012&&shots.length<3)shots.push({x:Math.random()*W*.8+W*.2,y:Math.random()*H*.4,l:0,v:9+Math.random()*5});
+  shots=shots.filter(o=>o.l<1);
+  for(const o of shots){o.l+=.018;o.x-=o.v;o.y+=o.v*.45;const a=1-o.l;const g=cx.createLinearGradient(o.x,o.y,o.x+120,o.y-54);g.addColorStop(0,`rgba(190,230,255,${a})`);g.addColorStop(1,'rgba(190,230,255,0)');cx.globalAlpha=1;cx.strokeStyle=g;cx.lineWidth=2;cx.beginPath();cx.moveTo(o.x,o.y);cx.lineTo(o.x+120,o.y-54);cx.stroke();}
+  cx.globalAlpha=1;
+  if(!calm)requestAnimationFrame(sky);
+};
+sky();
+
+/* ---------- typing role ---------- */
+const roles=['Web Developer','Backend Developer · Spring Boot & Flask','Cloud Enthusiast · AWS & Vercel','Mahasiswa Informatika Telkom University'];
+const ty=document.getElementById('typed');
+if(calm)ty.textContent=roles[0];else{let r=0,c=0,del=false;const tick=()=>{const w=roles[r];c+=del?-1:1;ty.textContent=w.slice(0,c);let d=del?30:65;if(!del&&c===w.length){del=true;d=1700;}else if(del&&c===0){del=false;r=(r+1)%roles.length;d=300;}setTimeout(tick,d);};setTimeout(tick,900);}
+
+/* ---------- lanyard ID card physics ---------- */
+const sw=document.getElementById('swing'),card=document.getElementById('card'),strap=document.getElementById('strap'),ringel=document.getElementById('ringel'),stage=document.getElementById('stage');
+document.getElementById('barcode').innerHTML=Array.from({length:34},(_,i)=>`<b style="opacity:${(i*7%5)/5+.2}"></b>`).join('');
+let L=0;
+const lay=()=>{L=Math.max(90,stage.clientHeight-40-card.offsetHeight-8-sw.offsetTop);strap.style.height=(L-10)+'px';ringel.style.top=(L-14)+'px';card.style.top=(L+8)+'px';};
+lay();new ResizeObserver(lay).observe(stage);
+let th=calm?0:0.45,om=0,drag=false,fr=0;
+const step=()=>{
+  fr++;
+  if(!drag){om+=-0.0016*Math.sin(th)-0.012*om+0.00012*Math.sin(fr/70);th+=om;}
+  sw.style.transform=`rotate(${th}rad)`;
+  card.style.transform=`rotateY(${Math.max(-35,Math.min(35,om*500))}deg)`;
+  if(!calm)requestAnimationFrame(step);
+};
+step();
+const angleAt=e=>{const r=sw.getBoundingClientRect();return Math.atan2(-(e.clientX-r.left),e.clientY-r.top);};
+card.addEventListener('pointerdown',e=>{drag=true;card.setPointerCapture(e.pointerId);});
+card.addEventListener('pointermove',e=>{if(!drag)return;const a=Math.max(-1.2,Math.min(1.2,angleAt(e)));om=(a-th)*0.5;th=a;if(calm)sw.style.transform=`rotate(${th}rad)`;});
+const up=()=>{drag=false;if(calm){th=0;sw.style.transform='rotate(0)';}};
+card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
+
+/* ---------- projects ---------- */
+const P=[
+ {t:'EventHub',k:'EH',c:'#2563eb,#7c3aed',m:'Sistem manajemen acara berbasis web · Tim (Kelompok 10)',s:'Aplikasi untuk mengelola acara dari awal sampai akhir, dari pembuatan acara sampai check-in pakai tiket QR.',d:'Penyelenggara membuat dan mengelola acara, peserta mendaftar, lalu tiket QR dipakai untuk check-in di lokasi. Fitur lengkapnya: autentikasi, CRUD acara, pendaftaran peserta, tiket QR, check-in, notifikasi dalam aplikasi, dan laporan.',w:['Membangun proyek Spring Boot dari nol, termasuk dependensi keamanan dan halaman frontend awal','Membuat alur lupa kata sandi dengan OTP','Membuat generator kode QRIS dan mendesain ulang tampilan pilihan metode pembayaran','Memperbaiki bug alur pembayaran dan merapikan entity serta controller Java','Menguji API dengan Postman','Menulis dokumen SRS/SKPL, DPPL/SDD, dokumen pengujian, dan rencana usability testing'],x:['Java','Spring Boot','MySQL','HTML/JS','Postman']},
+ {t:'Peminjaman Ruang Kampus',k:'PR',c:'#0891b2,#2563eb',m:'Aplikasi web · Komputasi Awan dan Terdistribusi · Ketua kelompok',s:'Aplikasi peminjaman ruang kampus dengan backend Flask, di-deploy ke AWS EC2 dan Vercel.',d:'Dibangun bertahap dalam beberapa tugas bersambung: mulai dari aplikasinya, lalu dijalankan di server cloud (IaaS), kemudian dipindah ke platform (PaaS).',w:['Memimpin kelompok beranggotakan 4 orang','Backend Flask dengan frontend HTML/JS','Deploy ke server AWS EC2','Deploy ke Vercel beserta halaman profil anggota'],x:['Python','Flask','AWS EC2','Vercel','Git'],u:'https://github.com/luthfieghanimuhammad/peminjaman-ruang'},
+ {t:'Lettr',k:'Lt',c:'#004aad,#38bdf8',m:'Desain aplikasi · Tim Clickluminary · ADIKARA 2026 kategori Inovasi',s:'Aplikasi belajar membaca yang inklusif untuk anak dengan disleksia, dengan peran anak, orang tua, dan guru.',d:'Ditujukan untuk anak usia 7 sampai 10 tahun dengan kesulitan membaca, termasuk disleksia. Keputusan desainnya didasarkan pada riset pengguna, kajian jurnal, dan usability testing.',w:['Menyusun 10 kelompok fitur, dari latihan membaca berbasis suara sampai mode guru','Merancang 12 layar prototipe tampilan HP','Membuat survei kebutuhan pengguna dan kuesioner penilaian desain'],x:['UI/UX','Prototipe','Riset pengguna','Google Stitch']},
+ {t:'RPC, MQTT & Chat Reticulum',k:'RX',c:'#0f766e,#22d3ee',m:'Sistem Terdistribusi · Tugas individu',s:'Program komunikasi antar-node di dalam container, diuji di dua laptop.',d:'Serangkaian program yang menunjukkan berbagai cara node saling berkomunikasi dalam sistem terdistribusi.',w:['Server RPC untuk mengecek bilangan prima beserta client-nya','Pengiriman data sensor tiruan tiap menit lewat message queue MQTT','Announce antar-node dan program chat sederhana dengan Reticulum','Semua dijalankan di dalam container'],x:['Python','RPC','MQTT','Reticulum','Container']},
+ {t:'Client, Proxy & Web Server',k:'CP',c:'#1e40af,#06b6d4',m:'Jaringan Komputer · Tugas besar',s:'Sistem tiga laptop dengan socket Python: client, proxy, dan web server.',d:'Client meminta halaman lewat proxy ke web server, ketiganya berjalan di laptop berbeda dan saling terhubung lewat jaringan.',w:['Menulis program dengan socket Python','Men-debug masalah koneksi antar-mesin','Menganalisis lalu lintas paket dengan Wireshark','Menulis laporan praktikum lengkap Bab 1 sampai 6'],x:['Python','Socket','Wireshark','HTTP']},
+ {t:'Threat Modeling',k:'TM',c:'#7c3aed,#ec4899',m:'Keamanan Siber · Tim (Kelompok 02)',s:'Pemetaan ancaman sistem e-ticket dan toko online NusaMart dengan metode STRIDE.',d:'Menganalisis keamanan sebuah sistem sebelum dibangun: di mana data mengalir, di mana batas kepercayaan, dan ancaman apa yang mungkin muncul.',w:['Membuat diagram aliran data dan batas kepercayaan di OWASP Threat Dragon','Mengidentifikasi ancaman dengan metode STRIDE beserta mitigasinya','Studi kasus: e-ticket dan validasi tiket acara, serta NusaMart'],x:['STRIDE','OWASP Threat Dragon','DFD']},
+ {t:'Warpin (Warung Pintar)',k:'Wp',c:'#ea580c,#f59e0b',m:'Desain aplikasi mobile · Tim',s:'Aplikasi untuk menemukan jalan di warung tradisional, didesain di Figma dan diuji ke pengguna.',d:'Desain aplikasi mobile yang membantu pengguna menavigasi toko dan warung tradisional Indonesia.',w:['Menulis laporan usability testing','Ikut menulis paper format IndoJC tentang pengujian jarak jauh lewat Maze dengan 5 partisipan'],x:['Figma','Maze','Usability testing']},
+ {t:'Aplikasi CRUD Java Web',k:'JW',c:'#b45309,#ef4444',m:'Pemrograman Web · Tugas praktikum',s:'Aplikasi web untuk mengelola data dengan JSP, JDBC, dan MySQL.',d:'Aplikasi untuk menambah, melihat, mengubah, dan menghapus data yang tersimpan di database.',w:['Halaman JSP yang terhubung ke MySQL lewat JDBC','Dijalankan di NetBeans dengan XAMPP'],x:['Java','JSP','JDBC','MySQL']}
+];
+const grad=c=>`linear-gradient(135deg,${c})`;
+document.getElementById('pane-proj').innerHTML=P.map((p,i)=>`<button class="pc glass" data-i="${i}" style="--d:${(i%3)*.12}s"><div class="cov" style="background:${grad(p.c)}"><b>${esc(p.k)}</b></div><div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="chips">${p.x.map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="more">Lihat detail →</span></div></button>`).join('');
+
+/* ---------- tech stack ---------- */
+const T=[['Java','devicon-java-plain colored'],['Python','devicon-python-plain colored'],['JavaScript','devicon-javascript-plain colored'],['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['C++','devicon-cplusplus-plain colored'],['Spring Boot','devicon-spring-original colored'],['Flask','devicon-flask-original'],['MySQL','devicon-mysql-original colored'],['AWS','devicon-amazonwebservices-plain-wordmark colored'],['Vercel','devicon-vercel-original'],['Git','devicon-git-plain colored'],['GitHub','devicon-github-original'],['Postman','devicon-postman-plain colored'],['Figma','devicon-figma-plain colored'],['LaTeX','devicon-latex-original']];
+document.getElementById('pane-tech').innerHTML=T.map((t,i)=>`<div class="tk glass" style="--d:${(i%8)*.05}s"><i class="${t[1]}" aria-hidden="true"></i><span>${esc(t[0])}</span></div>`).join('');
+
+/* ---------- tabs ---------- */
+const tabs=document.querySelectorAll('.tabs button');
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});
+  for(const id of ['proj','tech']){const el=document.getElementById('pane-'+id);el.hidden=id!==b.dataset.t;if(!el.hidden){const ch=[...el.children];ch.forEach(c=>{c.classList.add('rv');c.classList.remove('in');});requestAnimationFrame(()=>requestAnimationFrame(()=>ch.forEach(c=>c.classList.add('in'))));}}
+}));
+
+/* ---------- modal ---------- */
+const ov=document.getElementById('ov'),md=document.getElementById('modal');
+const open=i=>{const p=P[i];
+  md.innerHTML=`<div class="cov" style="background:${grad(p.c)}"><b>${esc(p.k)}</b><button class="x" id="mx" aria-label="Tutup">×</button></div><div class="in"><h3 id="mt">${esc(p.t)}</h3><p class="meta">${esc(p.m)}</p><p>${esc(p.d)}</p><h4>Yang saya kerjakan</h4><ul>${p.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><h4>Teknologi</h4><div class="chips">${p.x.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.u?`<a class="btn main go" href="${esc(p.u)}">Lihat di GitHub ↗</a>`:''}</div>`;
+  ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.getElementById('mx').focus();
+  document.getElementById('mx').addEventListener('click',close);};
+const close=()=>{ov.classList.remove('open');ov.setAttribute('aria-hidden','true');};
+document.getElementById('pane-proj').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)open(+b.dataset.i);});
+ov.addEventListener('click',e=>{if(e.target===ov)close();});
+addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+
+/* ---------- nav active + counters ---------- */
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));},{rootMargin:'-45% 0px -50% 0px'});
+['home','about','portfolio','contact'].forEach(id=>io.observe(document.getElementById(id)));
+const counted=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;counted.unobserve(e.target);const el=e.target,n=+el.dataset.n;if(calm){el.textContent=n;continue;}const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-(1-p)**3));if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);}});
+document.querySelectorAll('[data-n]').forEach(el=>{el.textContent=el.dataset.n;counted.observe(el);});
+
+/* ---------- scroll reveal ---------- */
+const mark=(sel,cls='',step=0)=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('rv');if(cls)el.classList.add(cls);if(step&&!el.style.getPropertyValue('--d'))el.style.setProperty('--d',(i*step)+'s');});
+mark('section:not(#home) h2');mark('section:not(#home) .sub');mark('.tabs');
+mark('.ph','l');mark('.about p.big','r');mark('.about .agrid>div:last-child>p:not(.big)','r',.1);
+mark('.stats>div','',.1);mark('.tl>div','r',.1);
+mark('#pane-proj .pc');mark('#pane-tech .tk');
+mark('.find','l');mark('.form','r');
+document.querySelectorAll('.sub.rv').forEach(e=>e.style.setProperty('--d','.1s'));
+document.addEventListener('transitionend',e=>{const t=e.target;if(t.classList&&t.classList.contains('in')&&e.propertyName==='transform'){t.classList.remove('rv','in','l','r');}});
+const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}},{threshold:.15,rootMargin:'0px 0px -60px 0px'});
+document.querySelectorAll('.rv').forEach(el=>{if(!el.closest('[hidden]'))rio.observe(el);else el.classList.add('in');});
+
+/* ---------- contact ---------- */
+const mail='luthfieghanimuhammad@student.telkomuniversity.ac.id';
+document.getElementById('cform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('fn').value.trim(),em=document.getElementById('fe').value.trim(),m=document.getElementById('fm').value.trim();
+  const href=`mailto:${mail}?subject=${encodeURIComponent('Pesan dari '+n+' lewat portofolio')}&body=${encodeURIComponent(m+'\n\n'+n+' ('+em+')')}`;
+  location.href=href;
+  document.getElementById('fnote').textContent='Kalau aplikasi email tidak terbuka, kirim langsung ke '+mail;
+});
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(mail);cp.textContent='Email tersalin ✓';}catch(err){cp.textContent='Salin manual dari teks di atas';}setTimeout(()=>{cp.textContent='Salin alamat email';},2200);});
+}
+</script>
+</body>
+</html>
