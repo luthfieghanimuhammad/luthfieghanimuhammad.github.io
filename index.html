@@ -154,10 +154,13 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
 .stats div{padding:16px;text-align:center}
 .stats b{display:block;font-size:34px;font-weight:800;line-height:1.1}
 .stats span{color:var(--soft);font-size:13px}
+.tlh{font-size:18px;margin:4px 0 12px}
 .tl{display:grid;gap:10px}
-.tl div{padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.tl b{font-weight:700}
-.tl span{color:var(--soft);font-size:14px;white-space:nowrap}
+.tl>div{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tl b{display:block;font-weight:700}
+.tl small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.tl .ty{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(59,130,246,.16);color:#9cc2ff;margin-bottom:6px}
+.tl .dt{color:var(--soft);font-size:14px;white-space:nowrap}
 @media(max-width:820px){.agrid{grid-template-columns:1fr}}
 </style>
 <section class="band about" id="about"><div class="wrap">
@@ -179,10 +182,11 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
         <div class="glass"><b class="gt" data-n="16">0</b><span>Teknologi</span></div>
         <div class="glass"><b class="gt" data-n="5">0</b><span>Semester</span></div>
       </div>
+      <h3 class="tlh">Riwayat pendidikan &amp; pengalaman</h3>
       <div class="tl">
-        <div class="glass"><b>Lab NETOS, Telkom University</b><span>Des 2026</span></div>
-        <div class="glass"><b>S1 Informatika, Telkom University</b><span>2024 – sekarang</span></div>
-        <div class="glass"><b>SMAN 1 Koto Baru, IPA</b><span>2021 – 2024</span></div>
+        <div class="glass"><div><span class="ty">Laboratorium</span><b>Lab NETOS, Telkom University</b><small>Diterima sebagai anggota laboratorium</small></div><span class="dt">Des 2026</span></div>
+        <div class="glass"><div><span class="ty">Kuliah</span><b>S1 Informatika, Telkom University</b><small>Fakultas Informatika · sekarang semester 5</small></div><span class="dt">2024 – sekarang</span></div>
+        <div class="glass"><div><span class="ty">SMA</span><b>SMAN 1 Koto Baru</b><small>Jurusan IPA</small></div><span class="dt">2021 – 2024</span></div>
       </div>
     </div>
   </div>
@@ -248,7 +252,7 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
 <style>
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
 .find,.form{padding:clamp(20px,3vw,32px)}
-.find h3,.form h3{margin:0 0 6px;font-size:22px}
+.find h3,.form h3{margin:0 0 14px;font-size:22px}
 .find p{color:var(--soft);margin:0 0 20px}
 .lk{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);margin-bottom:10px;transition:.25s}
 .lk:hover{border-color:var(--cyan);transform:translateX(6px)}
@@ -281,11 +285,10 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
 </style>
 <section class="band" id="contact"><div class="wrap">
   <h2>Contact <span class="gt">Me</span></h2>
-  <p class="sub">Punya lowongan magang, ide proyek, atau pertanyaan? Hubungi saya lewat email, atau kirim pesan langsung lewat form di bawah ini.</p>
+  <p class="sub">Hubungi saya lewat email, atau kirim pesan langsung melalui form di bawah ini.</p>
   <div class="cgrid">
     <div class="find glass">
       <h3>Temukan saya</h3>
-      <p>Saya biasanya membalas dalam satu hari.</p>
       <div class="lk"><span class="em">✉</span><div><b>Email pribadi</b><a href="mailto:lutfigm2311@gmail.com">lutfigm2311@gmail.com</a></div><button class="cp" type="button" data-c="lutfigm2311@gmail.com">Salin</button></div>
       <div class="lk"><span class="em">🎓</span><div><b>Email kampus</b><a href="mailto:luthfieghanimuhammad@student.telkomuniversity.ac.id">luthfieghanimuhammad@student.telkomuniversity.ac.id</a></div><button class="cp" type="button" data-c="luthfieghanimuhammad@student.telkomuniversity.ac.id">Salin</button></div>
       <a class="lk" href="https://github.com/luthfieghanimuhammad"><i class="devicon-github-original"></i><div><b>GitHub</b><span>github.com/luthfieghanimuhammad</span></div></a>
@@ -296,7 +299,7 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
     </div>
     <form class="form glass" id="cform">
       <h3>Kirim pesan ke saya</h3>
-      <p class="fdesc">Ingin menawarkan magang, mengajak kolaborasi, atau sekadar bertanya? Isi form di bawah ini. Pesanmu akan dikirim ke email saya, lalu saya balas ke alamat email yang kamu tulis.</p>
+      <p class="fdesc">Form ini untuk mengirim pesan langsung ke email saya. Isi nama, email aktif, dan pesan kamu, nanti saya balas ke alamat email yang kamu tulis.</p>
       <ol class="steps"><li>Tulis nama kamu</li><li>Isi email aktif agar bisa saya balas</li><li>Tulis pesan, lalu klik <b>Kirim pesan</b></li></ol>
       <label for="fn">Nama</label><input id="fn" required autocomplete="name" placeholder="Contoh: Budi Santoso">
       <label for="fe">Email kamu</label><input id="fe" type="email" required autocomplete="email" placeholder="Contoh: budi@email.com">
@@ -383,7 +386,7 @@ document.getElementById('pane-tech').innerHTML=T.map((t,i)=>`<div class="tk glas
 const tabs=document.querySelectorAll('.tabs button');
 tabs.forEach(b=>b.addEventListener('click',()=>{
   tabs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b);});
-  for(const id of ['proj','tech']){const el=document.getElementById('pane-'+id);el.hidden=id!==b.dataset.t;if(!el.hidden){const ch=[...el.children];ch.forEach(c=>{c.classList.add('rv');c.classList.remove('in');});requestAnimationFrame(()=>requestAnimationFrame(()=>ch.forEach(c=>c.classList.add('in'))));}}
+  for(const id of ['proj','tech']){const el=document.getElementById('pane-'+id);el.hidden=id!==b.dataset.t;if(!el.hidden){const ch=[...el.children];ch.forEach(c=>{c.style.transition='none';c.classList.add('rv');c.classList.remove('in');});void el.offsetWidth;ch.forEach(c=>{c.style.transition='';});requestAnimationFrame(()=>requestAnimationFrame(()=>ch.forEach(c=>c.classList.add('in'))));}}
 }));
 
 /* ---------- modal ---------- */
@@ -420,11 +423,11 @@ const show=id=>{
   document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('active',x===sec));
   links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
   scrollTo({top:0,behavior:'instant'});
-  sec.querySelectorAll('[data-rv]').forEach(el=>{
-    rio.unobserve(el);el.classList.remove('in');el.classList.add('rv');
-    if(el.dataset.rv!=='-')el.classList.add(el.dataset.rv);
-    if(el.closest('[hidden]'))el.classList.add('in');else rio.observe(el);
-  });
+  const els=[...sec.querySelectorAll('[data-rv]')];
+  els.forEach(el=>{rio.unobserve(el);el.style.transition='none';el.classList.remove('in');el.classList.add('rv');if(el.dataset.rv!=='-')el.classList.add(el.dataset.rv);});
+  void sec.offsetWidth;
+  els.forEach(el=>{el.style.transition='';});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{if(el.closest('[hidden]'))el.classList.add('in');else rio.observe(el);})));
   if(id==='home')sec.querySelectorAll('.up').forEach(el=>{el.classList.remove('up');void el.offsetWidth;el.classList.add('up');});
   sec.querySelectorAll('[data-n]').forEach(el=>{counted.unobserve(el);el.textContent=calm?el.dataset.n:'0';counted.observe(el);});
 };
