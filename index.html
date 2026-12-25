@@ -47,7 +47,7 @@ html.js .rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
-<script>document.documentElement.classList.add("pg");if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js")</script>
 <canvas id="sky" aria-hidden="true"></canvas>
 
 <style>
@@ -233,6 +233,9 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
 <style>
 .ov{position:fixed;inset:0;z-index:50;background:rgba(2,6,20,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
 .ov.open{opacity:1;pointer-events:auto}
+body.mo nav{opacity:0;pointer-events:none}
+body.mo{overflow:hidden}
+nav{transition:opacity .3s}
 .modal{width:min(760px,100%);max-height:calc(100svh - 32px);overflow:auto;padding:0;transform:translateY(30px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1);background:#0b1230}
 .ov.open .modal{transform:none}
 .modal .cov{height:170px;display:grid;place-items:center;position:relative}
@@ -246,7 +249,38 @@ nav a.on{color:#fff;background:var(--grad);box-shadow:0 4px 18px -4px var(--blue
 .modal ul{margin:0;padding-left:20px;color:var(--soft)}
 .modal li{margin:5px 0}
 .modal a.go{display:inline-flex;margin-top:18px}
+.gos{display:flex;flex-wrap:wrap;gap:10px}
+.ph-cov{background:#0b1230}
+.ph-cov img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .5s}
+.pc:hover .ph-cov img{transform:scale(1.06)}
+.ph-cov::after{background:linear-gradient(180deg,transparent 40%,rgba(5,8,22,.7))!important}
+.ph-cov em{position:absolute;right:10px;bottom:10px;z-index:1;font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(5,8,22,.75);color:#fff;border:1px solid var(--line)}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.gal figure{flex:0 0 min(78%,420px);margin:0;scroll-snap-align:start}
+.gi{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0b1230;cursor:zoom-in;aspect-ratio:16/10}
+.gi img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .3s}
+.gi:hover img{transform:scale(1.04)}
+.gal figcaption{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.4}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(2,6,20,.97);backdrop-filter:blur(8px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:56px 12px 20px;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb figure{margin:0;text-align:center;min-width:0}
+.lb img{max-width:100%;max-height:calc(100svh - 140px);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb figcaption{color:#dbe7ff;font-size:14px;margin-top:10px}
+.lbx,.lbn{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:26px;cursor:pointer;line-height:1}
+.lbx{position:absolute;top:10px;right:12px}
+
+.flows{display:grid;gap:12px}
+.flow{display:flex;align-items:stretch;gap:0;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);overflow-x:auto}
+.node{flex:1 1 0;min-width:110px;padding:12px;border-radius:12px;background:rgba(59,130,246,.12);border:1px solid rgba(103,232,249,.25);text-align:center;animation:up .5s both}
+.node b{display:block;font-size:14px;color:#fff;line-height:1.25}
+.node span{display:block;font-size:12.5px;color:var(--soft);margin-top:4px;line-height:1.35}
+.arr{flex:0 0 28px;position:relative;align-self:center;height:2px;background:var(--grad);margin:0 4px}
+.arr::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:8px solid var(--cyan);border-right:0}
+.fcap{font-size:13px!important;color:var(--soft);margin:8px 0 0!important;font-style:italic}
+@media(max-width:560px){.flow{flex-direction:column;align-items:stretch}.node{min-width:0}.arr{flex:0 0 22px;width:2px;height:22px;align-self:center;margin:4px 0}.arr::after{right:-5px;top:auto;bottom:-2px;border:6px solid transparent;border-top:8px solid var(--cyan);border-bottom:0}}
+
 </style>
+<div class="lb" id="lb" aria-hidden="true"><button class="lbx" id="lbx" aria-label="Tutup">×</button><button class="lbn lbp" id="lbp" aria-label="Sebelumnya">‹</button><figure><img id="lbi" alt=""><figcaption id="lbc"></figcaption></figure><button class="lbn lbq" id="lbq" aria-label="Berikutnya">›</button></div>
 <div class="ov" id="ov" aria-hidden="true"><div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="mt" id="modal"></div></div>
 
 <style>
@@ -366,17 +400,36 @@ card.addEventListener('pointerup',up);card.addEventListener('pointercancel',up);
 
 /* ---------- projects ---------- */
 const P=[
- {t:'EventHub',k:'EH',c:'#2563eb,#7c3aed',m:'Sistem manajemen acara berbasis web · Tim (Kelompok 10)',s:'Aplikasi untuk mengelola acara dari awal sampai akhir, dari pembuatan acara sampai check-in pakai tiket QR.',d:'Penyelenggara membuat dan mengelola acara, peserta mendaftar, lalu tiket QR dipakai untuk check-in di lokasi. Fitur lengkapnya: autentikasi, CRUD acara, pendaftaran peserta, tiket QR, check-in, notifikasi dalam aplikasi, dan laporan.',w:['Membangun proyek Spring Boot dari nol, termasuk dependensi keamanan dan halaman frontend awal','Membuat alur lupa kata sandi dengan OTP','Membuat generator kode QRIS dan mendesain ulang tampilan pilihan metode pembayaran','Memperbaiki bug alur pembayaran dan merapikan entity serta controller Java','Menguji API dengan Postman','Menulis dokumen SRS/SKPL, DPPL/SDD, dokumen pengujian, dan rencana usability testing'],x:['Java','Spring Boot','MySQL','HTML/JS','Postman']},
- {t:'Peminjaman Ruang Kampus',k:'PR',c:'#0891b2,#2563eb',m:'Aplikasi web · Komputasi Awan dan Terdistribusi · Ketua kelompok',s:'Aplikasi peminjaman ruang kampus dengan backend Flask, di-deploy ke AWS EC2 dan Vercel.',d:'Dibangun bertahap dalam beberapa tugas bersambung: mulai dari aplikasinya, lalu dijalankan di server cloud (IaaS), kemudian dipindah ke platform (PaaS).',w:['Memimpin kelompok beranggotakan 4 orang','Backend Flask dengan frontend HTML/JS','Deploy ke server AWS EC2','Deploy ke Vercel beserta halaman profil anggota'],x:['Python','Flask','AWS EC2','Vercel','Git'],u:'https://github.com/luthfieghanimuhammad/peminjaman-ruang'},
+ {t:'EventHub',k:'EH',links:[['Repo IMPAL','https://github.com/JerukSegar/Tugas-Besar-Kelompok10-IMPAL'],['Repo PBO','https://github.com/JerukSegar/Tugas-Besar-PBO-Kelompok3']],c:'#2563eb,#7c3aed',cv:'img/eventhub-2.jpg',m:'Sistem manajemen event berbasis web · Tugas Besar PBO & IMPAL · Tim',s:'Aplikasi untuk mengelola acara dari awal sampai akhir, dari pembuatan acara sampai check-in pakai tiket QR.',d:'Penyelenggara membuat dan mengelola event, peserta mendaftar, lalu tiket digital dengan kode QR dipakai untuk check-in. Fitur utamanya: autentikasi dengan password terenkripsi BCrypt, manajemen event, pendaftaran dan pembayaran, tiket digital dan check-in, serta laporan statistik kehadiran. Versi kelompok IMPAL di-deploy ke Azure.',w:['Mengerjakan modul Manajemen Event: buat, edit, dan hapus event, validasi field wajib, dan hak akses hanya untuk pembuat event','Membangun proyek Spring Boot dari nol, termasuk konfigurasi keamanan dan halaman frontend awal','Membuat alur lupa kata sandi dengan OTP dan generator kode QRIS','Menguji modul Manajemen Event dan Pelaporan dengan black box testing dan UAT','Ikut menyusun dokumen perancangan (DPPL) dan pengujian (DUPL) perangkat lunak'],x:['Java','Spring Boot','MySQL','HTML/CSS/JS','BCrypt','Postman','Azure'],g:[['eventhub-1.jpg','Halaman login EventHub'],['eventhub-2.jpg','Dashboard penyelenggara: statistik dan daftar event'],['eventhub-3.jpg','Form Buat Event Baru, bagian dari modul yang saya kerjakan'],['eventhub-4.jpg','Halaman Event Dikelola: edit dan hapus event'],['eventhub-5.jpg','Form pendaftaran peserta event'],['eventhub-6.jpg','Tiket Saya: tiket digital dengan kode QR'],['eventhub-7.jpg','Halaman Check-In dengan status Sudah Hadir'],['eventhub-8.jpg','Laporan Event: statistik dan grafik kehadiran'],['eventhub-9.jpg','Diagram arsitektur sistem'],['eventhub-10.jpg','ERD basis data dengan 6 tabel'],['eventhub-11.jpg','Class diagram sistem']]},
+ {t:'Peminjaman Ruang Kampus',k:'PR',c:'#0891b2,#2563eb',cv:'img/ruang-2.jpg',demo:'https://peminjaman-ruang-green.vercel.app',m:'Aplikasi web · Komputasi Awan dan Terdistribusi · Ketua kelompok',s:'Aplikasi peminjaman ruang kampus dengan backend Flask, di-deploy ke AWS EC2 dan Vercel.',d:'Dibangun bertahap dalam beberapa tugas bersambung: mulai dari aplikasinya, lalu dijalankan di server cloud (IaaS), kemudian dipindah ke platform (PaaS).',w:['Memimpin kelompok beranggotakan 4 orang sebagai ketua tim','Mengerjakan back-end: REST API Flask dengan CRUD untuk User, Ruangan, dan Peminjaman','Deploy ke server AWS EC2 (IaaS), lalu ke Vercel (PaaS) beserta halaman profil anggota','Menerapkan prinsip Twelve-Factor App, misalnya konfigurasi lewat environment variable'],x:['Python','Flask','AWS EC2','Vercel','Git'],u:'https://github.com/luthfieghanimuhammad/peminjaman-ruang',g:[['ruang-1.jpg','Halaman login'],['ruang-2.jpg','Dashboard mahasiswa: statistik, peminjaman mendatang, dan ruangan tersedia'],['ruang-3.jpg','Form Ajukan Peminjaman ruangan'],['ruang-4.jpg','Peminjaman berhasil diajukan dan menunggu persetujuan admin'],['ruang-5.jpg','Dashboard admin dengan menu Kelola Ruangan, Kelola Pengguna, dan Persetujuan'],['ruang-6.jpg','Halaman daftar akun']]},
  {t:'Lettr',k:'Lt',c:'#004aad,#38bdf8',m:'Desain aplikasi · Tim Clickluminary · ADIKARA 2026 kategori Inovasi',s:'Aplikasi belajar membaca yang inklusif untuk anak dengan disleksia, dengan peran anak, orang tua, dan guru.',d:'Ditujukan untuk anak usia 7 sampai 10 tahun dengan kesulitan membaca, termasuk disleksia. Keputusan desainnya didasarkan pada riset pengguna, kajian jurnal, dan usability testing.',w:['Menyusun 10 kelompok fitur, dari latihan membaca berbasis suara sampai mode guru','Merancang 12 layar prototipe tampilan HP','Membuat survei kebutuhan pengguna dan kuesioner penilaian desain'],x:['UI/UX','Prototipe','Riset pengguna','Google Stitch']},
  {t:'RPC, MQTT & Chat Reticulum',k:'RX',c:'#0f766e,#22d3ee',m:'Sistem Terdistribusi · Tugas individu',s:'Program komunikasi antar-node di dalam container, diuji di dua laptop.',d:'Serangkaian program yang menunjukkan berbagai cara node saling berkomunikasi dalam sistem terdistribusi.',w:['Server RPC untuk mengecek bilangan prima beserta client-nya','Pengiriman data sensor tiruan tiap menit lewat message queue MQTT','Announce antar-node dan program chat sederhana dengan Reticulum','Semua dijalankan di dalam container'],x:['Python','RPC','MQTT','Reticulum','Container']},
- {t:'Client, Proxy & Web Server',k:'CP',c:'#1e40af,#06b6d4',m:'Jaringan Komputer · Tugas besar',s:'Sistem tiga laptop dengan socket Python: client, proxy, dan web server.',d:'Client meminta halaman lewat proxy ke web server, ketiganya berjalan di laptop berbeda dan saling terhubung lewat jaringan.',w:['Menulis program dengan socket Python','Men-debug masalah koneksi antar-mesin','Menganalisis lalu lintas paket dengan Wireshark','Menulis laporan praktikum lengkap Bab 1 sampai 6'],x:['Python','Socket','Wireshark','HTTP']},
+ {t:'Client, Proxy & Web Server',k:'CP',links:[['Lihat di GitHub','https://github.com/JerukSegar/Tugas-Besar-JARINGANKOMPUTER-IF-48-03']],c:'#1e40af,#06b6d4',m:'Jaringan Komputer · Tugas besar',s:'Sistem tiga laptop dengan socket Python: client, proxy, dan web server.',d:'Client meminta halaman lewat proxy ke web server, ketiganya berjalan di laptop berbeda dan saling terhubung lewat jaringan.',w:['Menulis program dengan socket Python','Men-debug masalah koneksi antar-mesin','Menganalisis lalu lintas paket dengan Wireshark','Menulis laporan praktikum lengkap Bab 1 sampai 6'],x:['Python','Socket','Wireshark','HTTP']},
  {t:'Threat Modeling',k:'TM',c:'#7c3aed,#ec4899',m:'Keamanan Siber · Tim (Kelompok 02)',s:'Pemetaan ancaman sistem e-ticket dan toko online NusaMart dengan metode STRIDE.',d:'Menganalisis keamanan sebuah sistem sebelum dibangun: di mana data mengalir, di mana batas kepercayaan, dan ancaman apa yang mungkin muncul.',w:['Membuat diagram aliran data dan batas kepercayaan di OWASP Threat Dragon','Mengidentifikasi ancaman dengan metode STRIDE beserta mitigasinya','Studi kasus: e-ticket dan validasi tiket acara, serta NusaMart'],x:['STRIDE','OWASP Threat Dragon','DFD']},
- {t:'Warpin (Warung Pintar)',k:'Wp',c:'#ea580c,#f59e0b',m:'Desain aplikasi mobile · Tim',s:'Aplikasi untuk menemukan jalan di warung tradisional, didesain di Figma dan diuji ke pengguna.',d:'Desain aplikasi mobile yang membantu pengguna menavigasi toko dan warung tradisional Indonesia.',w:['Menulis laporan usability testing','Ikut menulis paper format IndoJC tentang pengujian jarak jauh lewat Maze dengan 5 partisipan'],x:['Figma','Maze','Usability testing']},
+ {t:'Warpin (Warung Pintar)',k:'Wp',c:'#ea580c,#f59e0b',cv:'img/warpin-1.jpg',m:'Desain UI aplikasi belanja warung · Interaksi Manusia dan Komputer · Tim',s:'Desain UI untuk belanja di warung tradisional: daftar belanja, cek stok dan harga, jam buka, dan rencana kunjungan.',d:'Warpin membantu pembeli merencanakan belanja di warung tradisional: membuat daftar belanja, mengecek stok dan harga, melihat jam buka, sampai memilih waktu kunjungan dari grafik jam sibuk. Desainnya dibuat ramah untuk pengguna buta warna.',w:['Bertanggung jawab atas aksesibilitas: merancang tampilan agar tetap jelas bagi pengguna buta warna Deuteranopia dan Protanopia','Menguji desain dengan simulator buta warna Coblis','Memastikan kontras teks memenuhi standar WebAIM AAA, di atas 7:1','Menulis laporan usability testing dan ikut menulis paper format IndoJC tentang uji jarak jauh lewat Maze dengan 5 partisipan'],x:['Figma','Aksesibilitas','Coblis','WebAIM','Maze'],g:[['warpin-1.jpg','Halaman masuk Warpin'],['warpin-2.jpg','Daftar belanja'],['warpin-3.jpg','Ringkasan belanja dan pilihan metode pembayaran'],['warpin-4.jpg','Rencana kunjungan dengan grafik jam sibuk warung'],['warpin-5.jpg','Uji simulasi buta warna di Coblis'],['warpin-6.jpg','Cek kontras warna di WebAIM: 9.44:1, lolos standar AAA']]},
  {t:'Aplikasi CRUD Java Web',k:'JW',c:'#b45309,#ef4444',m:'Pemrograman Web · Tugas praktikum',s:'Aplikasi web untuk mengelola data dengan JSP, JDBC, dan MySQL.',d:'Aplikasi untuk menambah, melihat, mengubah, dan menghapus data yang tersimpan di database.',w:['Halaman JSP yang terhubung ke MySQL lewat JDBC','Dijalankan di NetBeans dengan XAMPP'],x:['Java','JSP','JDBC','MySQL']}
 ];
 const grad=c=>`linear-gradient(135deg,${c})`;
-document.getElementById('pane-proj').innerHTML=P.map((p,i)=>`<button class="pc glass" data-i="${i}" style="--d:${(i%3)*.12}s"><div class="cov" style="background:${grad(p.c)}"><b>${esc(p.k)}</b></div><div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="chips">${p.x.map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="more">Lihat detail →</span></div></button>`).join('');
+/* diagram alur tiap proyek (ilustrasi, urutan sama dengan P) */
+const F=[
+ [[['Pengguna','Browser, HTML/JS'],['Spring Boot','Auth, acara, pendaftaran, tiket QR'],['MySQL','Data acara dan peserta']],
+  [['Buat acara','Penyelenggara'],['Daftar','Peserta'],['Tiket QR','Dikirim ke peserta'],['Check-in','Scan di lokasi']]],
+ [[['Pengguna','Browser'],['Frontend','HTML/CSS/JS'],['Backend','REST API Flask'],['Cloud','AWS EC2, lalu Vercel']]],
+ [[['Anak','Latihan membaca'],['Orang tua','Pantau progres'],['Guru','Kelola kelas']],
+  [['Riset pengguna','Survei kebutuhan'],['10 kelompok fitur','Disusun'],['12 layar prototipe','Tampilan HP'],['Kuesioner','Penilaian desain']]],
+ [[['Client','rpc_prima(n)'],['RPC Server','Cek bilangan prima']],
+  [['Sensor tiruan','Tiap 1 menit'],['MQTT Broker','Antrean pesan'],['Subscriber','Terima data']],
+  [['Node A','Announce, chat'],['Reticulum','Jaringan'],['Node B','Terima, balas']]],
+ [[['Laptop 1','Client'],['Laptop 2','Proxy'],['Laptop 3','Web Server']],
+  [['Kirim request','Socket Python'],['Diteruskan proxy','Ke server'],['Dianalisis','Wireshark']]],
+ [[['Pengguna','Aktor luar'],['Aplikasi','Di dalam batas kepercayaan'],['Database','Data sensitif']],
+  [['Diagram aliran data','Threat Dragon'],['Identifikasi STRIDE','6 kategori ancaman'],['Mitigasi','Per ancaman']]],
+ [[['Desain','Figma'],['Uji buta warna','Simulator Coblis'],['Cek kontras','WebAIM, di atas 7:1'],['Uji pengguna','Maze, 5 partisipan']]],
+ [[['Browser','Form data'],['JSP','Halaman web'],['JDBC','Koneksi'],['MySQL','Simpan data']]]
+];
+const flowHtml=rows=>`<div class="flows">${rows.map(r=>`<div class="flow">${r.map((n,i)=>`${i?'<span class="arr" aria-hidden="true"></span>':''}<div class="node"><b>${esc(n[0])}</b><span>${esc(n[1])}</span></div>`).join('')}</div>`).join('')}</div>`;
+
+document.getElementById('pane-proj').innerHTML=P.map((p,i)=>`<button class="pc glass" data-i="${i}" style="--d:${(i%3)*.12}s">${p.cv?`<div class="cov ph-cov"><img src="${esc(p.cv)}" alt="" loading="lazy"><em>${p.g.length} foto</em></div>`:`<div class="cov" style="background:${grad(p.c)}"><b>${esc(p.k)}</b></div>`}<div class="bd"><h3>${esc(p.t)}</h3><p>${esc(p.s)}</p><div class="chips">${p.x.map(x=>`<span>${esc(x)}</span>`).join('')}</div><span class="more">${p.g?'Lihat foto, detail &amp; alur →':'Lihat detail &amp; alur sistem →'}</span></div></button>`).join('');
 
 /* ---------- tech stack ---------- */
 const T=[['Java','devicon-java-plain colored'],['Python','devicon-python-plain colored'],['JavaScript','devicon-javascript-plain colored'],['HTML5','devicon-html5-plain colored'],['CSS3','devicon-css3-plain colored'],['C++','devicon-cplusplus-plain colored'],['Spring Boot','devicon-spring-original colored'],['Flask','devicon-flask-original'],['MySQL','devicon-mysql-original colored'],['AWS','devicon-amazonwebservices-plain-wordmark colored'],['Vercel','devicon-vercel-original'],['Git','devicon-git-plain colored'],['GitHub','devicon-github-original'],['Postman','devicon-postman-plain colored'],['Figma','devicon-figma-plain colored'],['LaTeX','devicon-latex-original']];
@@ -391,14 +444,23 @@ tabs.forEach(b=>b.addEventListener('click',()=>{
 
 /* ---------- modal ---------- */
 const ov=document.getElementById('ov'),md=document.getElementById('modal');
-const open=i=>{const p=P[i];
-  md.innerHTML=`<div class="cov" style="background:${grad(p.c)}"><b>${esc(p.k)}</b><button class="x" id="mx" aria-label="Tutup">×</button></div><div class="in"><h3 id="mt">${esc(p.t)}</h3><p class="meta">${esc(p.m)}</p><p>${esc(p.d)}</p><h4>Yang saya kerjakan</h4><ul>${p.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><h4>Teknologi</h4><div class="chips">${p.x.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${p.u?`<a class="btn main go" href="${esc(p.u)}">Lihat di GitHub ↗</a>`:''}</div>`;
-  ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.getElementById('mx').focus();
+let cur=0;const open=i=>{cur=i;const p=P[i];
+  md.innerHTML=`<div class="cov" style="background:${grad(p.c)}"><b>${esc(p.k)}</b><button class="x" id="mx" aria-label="Tutup">×</button></div><div class="in"><h3 id="mt">${esc(p.t)}</h3><p class="meta">${esc(p.m)}</p><p>${esc(p.d)}</p>${p.g?`<h4>Dokumentasi proyek</h4><div class="gal">${p.g.map((g,j)=>`<figure><button type="button" class="gi" data-j="${j}" aria-label="Perbesar: ${esc(g[1])}"><img src="img/${esc(g[0])}" alt="${esc(g[1])}" loading="lazy"></button><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div><p class="fcap">Geser untuk melihat foto lain. Klik foto untuk memperbesar.</p>`:''}<h4>Yang saya kerjakan</h4><ul>${p.w.map(w=>`<li>${esc(w)}</li>`).join('')}</ul><h4>Alur sistem</h4>${flowHtml(F[i])}<p class="fcap">Diagram ini ilustrasi alur kerja proyek, bukan tangkapan layar.</p><h4>Teknologi</h4><div class="chips">${p.x.map(x=>`<span>${esc(x)}</span>`).join('')}</div><div class="gos">${p.demo?`<a class="btn main go" href="${esc(p.demo)}">Lihat demo ↗</a>`:''}${p.u?`<a class="btn go" href="${esc(p.u)}">Lihat di GitHub ↗</a>`:''}${(p.links||[]).map(l=>`<a class="btn go" href="${esc(l[1])}">${esc(l[0])} ↗</a>`).join('')}</div></div>`;
+  ov.classList.add('open');document.body.classList.add('mo');ov.setAttribute('aria-hidden','false');document.getElementById('mx').focus();
   document.getElementById('mx').addEventListener('click',close);};
-const close=()=>{ov.classList.remove('open');ov.setAttribute('aria-hidden','true');};
+const close=()=>{ov.classList.remove('open');document.body.classList.remove('mo');ov.setAttribute('aria-hidden','true');};
 document.getElementById('pane-proj').addEventListener('click',e=>{const b=e.target.closest('.pc');if(b)open(+b.dataset.i);});
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');let lg=null,lj=0;
+const lshow=()=>{lbi.src='img/'+lg[lj][0];lbi.alt=lg[lj][1];lbc.textContent=(lj+1)+' / '+lg.length+' · '+lg[lj][1];};
+md.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;lg=P[cur].g;lj=+b.dataset.j;lshow();lb.classList.add('open');lb.setAttribute('aria-hidden','false');});
+const lclose=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');};
+document.getElementById('lbx').addEventListener('click',lclose);
+document.getElementById('lbp').addEventListener('click',()=>{lj=(lj-1+lg.length)%lg.length;lshow();});
+document.getElementById('lbq').addEventListener('click',()=>{lj=(lj+1)%lg.length;lshow();});
+lb.addEventListener('click',e=>{if(e.target===lb)lclose();});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowLeft')document.getElementById('lbp').click();if(e.key==='ArrowRight')document.getElementById('lbq').click();});
 ov.addEventListener('click',e=>{if(e.target===ov)close();});
-addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(lb.classList.contains('open'))lclose();else close();});
 
 /* ---------- nav active + counters ---------- */
 const links=[...document.querySelectorAll('#nav a')];
@@ -416,23 +478,11 @@ document.querySelectorAll('section:not(#home) .sub').forEach(e=>e.style.setPrope
 document.addEventListener('transitionend',e=>{const t=e.target;if(t.classList&&t.classList.contains('in')&&e.propertyName==='transform'){t.classList.remove('rv','in','l','r');}});
 const rio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 
-/* ---------- pages ---------- */
-const show=id=>{
-  if(!pages.includes(id))id='home';
-  const sec=document.getElementById(id);
-  document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('active',x===sec));
-  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
-  scrollTo({top:0,behavior:'instant'});
-  const els=[...sec.querySelectorAll('[data-rv]')];
-  els.forEach(el=>{rio.unobserve(el);el.style.transition='none';el.classList.remove('in');el.classList.add('rv');if(el.dataset.rv!=='-')el.classList.add(el.dataset.rv);});
-  void sec.offsetWidth;
-  els.forEach(el=>{el.style.transition='';});
-  requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach(el=>{if(el.closest('[hidden]'))el.classList.add('in');else rio.observe(el);})));
-  if(id==='home')sec.querySelectorAll('.up').forEach(el=>{el.classList.remove('up');void el.offsetWidth;el.classList.add('up');});
-  sec.querySelectorAll('[data-n]').forEach(el=>{counted.unobserve(el);el.textContent=calm?el.dataset.n:'0';counted.observe(el);});
-};
-addEventListener('hashchange',()=>show(location.hash.slice(1)));
-show(location.hash.slice(1));
+/* ---------- scroll: reveal + active menu ---------- */
+document.querySelectorAll('[data-rv]').forEach(el=>{el.classList.add('rv');if(el.dataset.rv!=='-')el.classList.add(el.dataset.rv);if(el.closest('[hidden]'))el.classList.add('in');else rio.observe(el);});
+document.querySelectorAll('[data-n]').forEach(el=>{el.textContent=calm?el.dataset.n:'0';counted.observe(el);});
+const nio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));},{rootMargin:'-45% 0px -50% 0px'});
+pages.forEach(id=>nio.observe(document.getElementById(id)));
 
 /* ---------- contact ---------- */
 /* Isi WEB3FORMS_KEY dengan access key dari web3forms.com agar pesan langsung terkirim ke email */
